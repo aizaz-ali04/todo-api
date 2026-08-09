@@ -1,0 +1,6 @@
+﻿__pycache__/
+*.pyc
+body.json
+empty.json
+update.json
+update2.json
