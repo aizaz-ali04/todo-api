@@ -11,7 +11,7 @@ tasks = [
 ]
 
 # Endpoint 1: Get all tasks
-@app.get("/tasks")
+@app.get("/tasks", summary="Get all tasks")
 def get_tasks():
     return tasks
 
