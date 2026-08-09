@@ -43,3 +43,39 @@ def create_task(payload: dict = Body(...)):
     new_task = {"id": new_id, "title": title, "done": False}
     tasks.append(new_task)
     return new_task
+
+# Endpoint 4: Update a task
+@app.put("/tasks/{task_id}")
+def update_task(task_id: int, payload: dict = Body(...)):
+    for task in tasks:
+        if task["id"] == task_id:
+            title = payload.get("title", task["title"])
+            done = payload.get("done", task["done"])
+
+            if not title or not str(title).strip():
+                return JSONResponse(
+                    status_code=400,
+                    content={"error": "Title is required and cannot be empty"}
+                )
+
+            task["title"] = title
+            task["done"] = done
+            return task
+
+    return JSONResponse(
+        status_code=404,
+        content={"error": f"Task {task_id} not found"}
+    )
+
+# Endpoint 5: Delete a task
+@app.delete("/tasks/{task_id}", status_code=204)
+def delete_task(task_id: int):
+    for task in tasks:
+        if task["id"] == task_id:
+            tasks.remove(task)
+            return
+
+    return JSONResponse(
+        status_code=404,
+        content={"error": f"Task {task_id} not found"}
+    )
