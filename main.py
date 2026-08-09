@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
+from fastapi import Body
 
 app = FastAPI()
 
@@ -25,3 +26,20 @@ def get_task(task_id: int):
         status_code=404,
         content={"message": "Task not found"}
     )
+
+
+
+# Endpoint 3: Create a new task
+@app.post("/tasks", status_code=201)
+def create_task(payload: dict = Body(...)):
+    title = payload.get("title")
+    if not title or not title.strip():
+        return JSONResponse(
+            status_code=400,
+            content={"error": "Title is required and cannot be empty"}
+        )
+
+    new_id = max((task["id"] for task in tasks), default=0) + 1
+    new_task = {"id": new_id, "title": title, "done": False}
+    tasks.append(new_task)
+    return new_task
