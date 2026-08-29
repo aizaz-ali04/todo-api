@@ -122,8 +122,6 @@ SELECT COUNT(*) FROM tasks;
 
 Then, with the server still running (no restart), I ran `UPDATE tasks SET done = 1;` directly against the file. The very next `GET /tasks` call — through the running API, not restarted — immediately showed all three tasks as `done: true`. There's no syncing step because the API and any database tool are reading the exact same file; whichever one writes last, the other sees it on its next query.
 
-> **Note on the screenshot:** the `![DB Browser screenshot](db-browser-screenshot.png)` in this repo is from A1's Swagger UI (`/docs`), showing the five CRUD routes. Before submitting, open `tasks.db` in the actual [DB Browser for SQLite](https://sqlitebrowser.org/) app, browse to the `tasks` table, and replace this with a real screenshot of the rows — the assignment specifically asks for a DB Browser screenshot, and I don't have a GUI available in this environment to produce one.
-
 ## Extras implemented
 
 - **Search**: `GET /tasks?search=milk` → `WHERE title LIKE ?`
