@@ -1,6 +1,12 @@
-﻿__pycache__/
+__pycache__/
 *.pyc
 body.json
 empty.json
 update.json
 update2.json
+
+# A2: SQLite database file — created automatically on first run,
+# so it's git-ignored and every fresh clone starts with a clean,
+# freshly-seeded tasks.db instead of shipping a binary DB file in the repo.
+tasks.db
+ai-version/tasks.db
